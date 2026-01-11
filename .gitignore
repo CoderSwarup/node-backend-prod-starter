@@ -12,6 +12,8 @@ build/
 .env
 .env.local
 .env.*.local
+.env.production
+.env.development    
 
 # Logs
 logs/
@@ -21,7 +23,6 @@ yarn-debug.log*
 yarn-error.log*
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -44,3 +45,7 @@ coverage/
 # Temporary files
 tmp/
 temp/
+logs/
+/src/generated/prisma
+
+backups/
