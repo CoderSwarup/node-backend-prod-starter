@@ -20,8 +20,8 @@ const swaggerOptions: swaggerJsdoc.Options = {
     },
     servers: [
       {
-        url: `http://localhost:${__CONFIG__.APP.APP_PORT || 5000}/${__CONFIG__.APP.API_VERSION || 'api/v1'}`,
-        description: 'Development server'
+        url: `${__CONFIG__.APP.APP_URL}/${__CONFIG__.APP.API_VERSION || 'v1'}`,
+        description: __CONFIG__.SERVER.IS_PRODUCTION ? 'Production server' : 'Development server'
       }
     ]
   },

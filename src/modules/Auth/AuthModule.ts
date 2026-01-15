@@ -64,7 +64,8 @@ export class AuthModule extends BaseModule {
         sampleUserExists: !!sampleUser
       })
     } catch (error) {
-      throw new Error('User table not found or missing required fields (id, email, password, role). Please run database migrations.')
+      const originalError = error instanceof Error ? error.message : String(error)
+      throw new Error(`User table validation failed: ${originalError}. Please check database connection, schema, and migrations.`)
     }
 
     // Validate JWT configuration
